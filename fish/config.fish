@@ -13,11 +13,9 @@
 set -gx PATH \
     $HOME/.local/share/fnm \
     $HOME/go/bin \
-    $HOME/.rvm/bin \
     $HOME/.cargo/bin \
     $HOME/.local/bin \
     $HOME/.nix-profile/bin \
-    $HOME/.local/share/bob/nvim-bin \
     $PATH
 
 switch (uname)
