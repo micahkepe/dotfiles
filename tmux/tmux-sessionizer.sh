@@ -39,9 +39,10 @@ if [[ $# -eq 1 ]]; then
 else
   # if no directory is passed in, use fzf to select one
   # NOTE: change the directories to search in the find command as you wish
-  selected=$(FZF_TMUX=1 find "${SEARCH_DIRS[@]}" -mindepth 0 -maxdepth 2 -type d |
+  selected=$(find "${SEARCH_DIRS[@]}" -mindepth 0 -maxdepth 2 \
+    -type d -name '.*' -prune -o -type d -print |
     sort -u |
-    fzf)
+    FZF_TMUX=1 fzf)
 fi
 
 # exit if no directory is selected from fzf
