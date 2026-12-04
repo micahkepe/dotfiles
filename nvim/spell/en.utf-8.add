@@ -12,6 +12,8 @@ Bitmask
 Booleans
 Brewfile
 CLI
+CMOS
+CSS
 CSV
 Caddyfile
 Catppuccin
@@ -121,6 +123,7 @@ XPath
 Zsh
 adaptor
 affine
+affordance
 algorithmically
 allocator
 ancilla
@@ -237,6 +240,7 @@ hodge-podge
 hotspots
 https
 ideate
+idempotency
 if
 ignorecase
 implementers
@@ -249,6 +253,8 @@ instruction
 integrations
 interferences
 invariants
+inverter
+inverters
 invertor
 irreversibility
 isomorphism
@@ -259,6 +265,7 @@ keybinds
 keymaps
 latencies
 latexmk
+learnings
 lexicographically
 lexing
 lifecycle
@@ -368,6 +375,7 @@ runtime
 satisfiability
 scalable
 schemas
+scrollbars
 selectivity
 serializable
 serializer
@@ -415,6 +423,7 @@ tokenization
 tokenizer
 tokenizers
 tooltip
+traceability
 transduction
 treesitter
 truncatable
