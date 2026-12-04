@@ -11,22 +11,13 @@
 
 # PATH
 set -gx PATH \
-    $HOME/.local/share/fnm \
     $HOME/go/bin \
     $HOME/.cargo/bin \
     $HOME/.local/bin \
     $HOME/.nix-profile/bin \
     $PATH
 
-switch (uname)
-  case "Darwin"
-    set -gx PATH /opt/homebrew/bin \
-      /Library/TeX/texbin \
-      $PATH
-    set -gx FNM_PATH "/opt/homebrew/opt/fnm/bin"
-  case 'Linux'
-    set -gx FNM_PATH "$HOME/.local/share/fnm"
-end
+fish_add_path --global --move /opt/homebrew/bin /Library/TeX/texbin
 
 # SNACKS.NVIM
 set -gx SNACKS_GHOSTTY true
@@ -72,11 +63,15 @@ set -gx EDITOR nvim
 # USE NEOVIM FOR MAN PAGES
 export MANPAGER='nvim +Man!'
 
-# GPG
-export GPG_TTY=$(tty)
-
-# Prompt
-starship init fish | source
+# Prompt (cached init; regenerates when starship binary updates)
+if status is-interactive; and set -l starship_bin (command -s starship)
+    set -l cache $__fish_cache_dir/starship_init.fish
+    if not test -f $cache; or test $starship_bin -nt $cache
+        mkdir -p (path dirname $cache)
+        $starship_bin init fish --print-full-init >$cache
+    end
+    source $cache
+end
 
 # Show color for ANSI color escapes
 export LESS='-R'
@@ -86,14 +81,11 @@ set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
 
 # Haskell
-set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.cabal/bin /Users/micahkepe/.ghcup/bin $PATH # ghcup-env
+set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.cabal/bin $HOME/.ghcup/bin $PATH # ghcup-env
 
 # WASM
 set -gx WASMTIME_HOME "$HOME/.wasmtime"
 string match -r ".wasmtime" "$PATH" > /dev/null; or set -gx PATH "$WASMTIME_HOME/bin" $PATH
-
-# direnv
-direnv hook fish | source
 
 # BEGIN opam configuration
 test -r "$HOME.opam/opam-init/init.fish" && source "$HOME.opam/opam-init/init.fish" > /dev/null 2> /dev/null; or true
