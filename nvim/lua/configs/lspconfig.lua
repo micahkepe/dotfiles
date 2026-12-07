@@ -70,6 +70,7 @@ vim.lsp.config("cssls", {
   capabilities = capabilities,
   settings = {
     css = { lint = { unknownAtRules = "ignore" } },
+    scss = { lint = { unknownAtRules = "ignore" } },
   },
 })
 vim.lsp.enable "cssls"
