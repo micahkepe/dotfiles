@@ -20,10 +20,12 @@ return {
       "protols",
       "pyright",
       "ruff",
+      "slang-server",
       "tailwindcss-language-server",
       "tombi",
       "texlab",
       "typos-lsp",
+      "verible",
       "wgsl-analyzer",
       "yaml-language-server",
 

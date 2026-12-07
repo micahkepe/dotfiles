@@ -3,9 +3,8 @@ local on_init = require("nvchad.configs.lspconfig").on_init
 local capabilities = require("nvchad.configs.lspconfig").capabilities
 
 -- LSP Servers with no additional configuration needed
--- NOTE: servers configured explicitly below (gopls, clangd, cssls,
--- tailwindcss, harper_ls, lua_ls) are NOT listed here to avoid
--- double-config. typescript-tools.nvim manages the TS server.
+-- NOTE: servers configured explicitly below  are NOT listed here to avoid
+-- double-config.
 local servers = {
   "basedpyright",
   "bashls",
@@ -16,9 +15,11 @@ local servers = {
   "nil_ls",
   "protols",
   "ruff",
+  "slang_server",
   "texlab",
   "tombi",
   "typos_lsp",
+  "verible",
   "yamlls",
   "zls",
 }

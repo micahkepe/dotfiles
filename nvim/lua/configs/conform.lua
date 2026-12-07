@@ -17,6 +17,7 @@ local options = {
     sh = { "shfmt" },
     toml = { lsp_format = "never" },
     typescript = { "biome" },
+    verilog = { "verible" },
     -- wgsl_analyzer's formatter mangles shaders; keep it off save
     wesl = { lsp_format = "never" },
     wgsl = { lsp_format = "never" },
