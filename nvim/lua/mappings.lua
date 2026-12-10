@@ -138,23 +138,6 @@ map("n", "<leader>ca", function()
   vim.lsp.buf.code_action()
 end, { desc = "Show Code Actions" })
 
--- incremental selection (builtin treesitter)
-map({ "x", "o" }, "<C-Space>", function()
-  if vim.treesitter.get_parser(nil, nil, { error = false }) then
-    require("vim.treesitter._select").select_parent(vim.v.count1)
-  else
-    vim.lsp.buf.selection_range(vim.v.count1)
-  end
-end, { desc = "Expand to parent node" })
-
-map({ "x", "o" }, "<BS>", function()
-  if vim.treesitter.get_parser(nil, nil, { error = false }) then
-    require("vim.treesitter._select").select_child(vim.v.count1)
-  else
-    vim.lsp.buf.selection_range(-vim.v.count1)
-  end
-end, { desc = "Shrink to child node" })
-
 map("n", "<leader>cl", function()
   vim.lsp.codelens.enable(not vim.lsp.codelens.is_enabled { bufnr = 0 })
   local cl_enabled = vim.lsp.codelens.is_enabled { bufnr = 0 }
@@ -271,7 +254,7 @@ map("v", "<leader>sb", function()
     table.concat(vim.fn.getregion(vim.fn.getpos "v", vim.fn.getpos "."), " ")
   local url = string.format(
     "https://search.brave.com/search?q=%s",
-    vim.uri_encode(selected)
+    vim.uri.encode(selected)
   )
   vim.ui.open(url)
 end)

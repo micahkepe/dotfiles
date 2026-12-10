@@ -25,7 +25,7 @@ o.cursorlineopt = "both"
 o.winborder = "rounded"
 
 -- Set relative numbering
-opt.relativenumber = true
+o.relativenumber = true
 
 -- Spelling
 o.spell = true
@@ -39,18 +39,18 @@ o.confirm = true
 o.autoread = true
 
 -- Search and replace
-opt.ignorecase = true -- ignore case letters when searching
-opt.smartcase = true -- match case if capital letter is present
-opt.incsearch = true -- show search matches as you type
-opt.inccommand = "split" -- show live preview of substitute commands
+o.ignorecase = true -- ignore case letters when searching
+o.smartcase = true -- match case if capital letter is present
+o.incsearch = true -- show search matches as you type
+o.inccommand = "split" -- show live preview of substitute commands
 
 -- disable swapfile
-opt.swapfile = false
+o.swapfile = false
 
 -- use visual bell over beeping because why would I want that ¯\_(ツ)_/¯
 o.visualbell = true
 
-opt.listchars = "tab:^ ,nbsp:¬,extends:»,precedes:«,trail:•"
+o.listchars = "tab:^ ,nbsp:¬,extends:»,precedes:«,trail:•"
 
 o.signcolumn = "yes"
 
@@ -64,18 +64,17 @@ o.wrap = false
 o.wildmenu = true
 opt.wildmode = { "longest:full", "full" }
 opt.wildoptions = { "pum", "fuzzy" }
-opt.wildignorecase = true
+o.wildignorecase = true
 
 -- appearance
-o.termguicolors = true
 o.background = "dark"
-opt.colorcolumn = "80"
+o.colorcolumn = "80"
 
 -- new Neovim UI module (replaces builtin message + cmdline)
 require("vim._core.ui2").enable {}
 
 -- undo history
-opt.undofile = true
+o.undofile = true
 o.undodir = os.getenv "HOME" .. "/.vim/undodir"
 
 -- Recommended options for `auto-session` plugin
