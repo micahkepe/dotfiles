@@ -1,16 +1,23 @@
----Disabled transitive plugins.
----@return table
-local function disabled_plugins()
-  local no_thanks =
-    { "nvim-telescope/telescope.nvim", "nvim-tree/nvim-tree.lua" }
-  local res = {}
-  for _, plugin in ipairs(no_thanks) do
-    res[#res + 1] = { plugin, enabled = false }
-  end
-  return res
-end
-
 return {
+  -- NvChad UI layer only (theme, tabufline, nvdash, cheatsheet, terminal,
+  -- renamer); settings come from lua/chadrc.lua. The NvChad/NvChad starter is
+  -- not used.
+  {
+    "nvchad/base46",
+    build = function()
+      require("base46").load_all_highlights()
+    end,
+  },
+  {
+    "nvchad/ui",
+    lazy = false,
+    -- volt draws the theme picker and cheatsheet
+    dependencies = { "nvim-lua/plenary.nvim", "nvzone/volt" },
+    config = function()
+      require "nvchad"
+    end,
+  },
+
   {
     "stevearc/conform.nvim",
     event = "BufWritePre",
@@ -22,8 +29,8 @@ return {
   -- LSP and completion
   {
     "neovim/nvim-lspconfig",
+    event = { "BufReadPre", "BufNewFile" },
     config = function()
-      require("nvchad.configs.lspconfig").defaults()
       require "configs.lspconfig"
     end,
   },
@@ -98,15 +105,19 @@ return {
     "echasnovski/mini.icons",
     opts = {},
     lazy = true,
-    specs = {
-      { "nvim-tree/nvim-web-devicons", enabled = false, optional = true },
-    },
     init = function()
       package.preload["nvim-web-devicons"] = function()
         require("mini.icons").mock_nvim_web_devicons()
         return package.loaded["nvim-web-devicons"]
       end
     end,
+  },
+
+  -- autopairing of (){}[] etc
+  {
+    "windwp/nvim-autopairs",
+    event = "InsertEnter",
+    opts = { fast_wrap = {}, disable_filetype = { "vim" } },
   },
 
   {
@@ -173,7 +184,16 @@ return {
 
   {
     "lewis6991/gitsigns.nvim",
+    event = { "BufReadPre", "BufNewFile" },
+    config = function(_, opts)
+      dofile(vim.g.base46_cache .. "git")
+      require("gitsigns").setup(opts)
+    end,
     opts = {
+      signs = {
+        delete = { text = "󰍵" },
+        changedelete = { text = "󱕖" },
+      },
       sign_priority = 10, -- increased from default value so Harper doesn't interfere
       on_attach = function(bufnr)
         local gitsigns = require "gitsigns"
@@ -257,19 +277,10 @@ return {
   },
 
   -- Some semblance of Java support (just use IntelliJ)
-  {
-    "nvim-java/nvim-java",
-    ft = "java",
-  },
-
-  {
-    "ibhagwan/fzf-lua",
-    dependencies = { "echasnovski/mini.icons" },
-    lazy = false,
-    opts = {},
-  },
-
-  { "tpope/vim-repeat", event = "BufReadPost" },
+  -- {
+  --   "nvim-java/nvim-java",
+  --   ft = "java",
+  -- },
 
   { "itchyny/lightline.vim", event = "VeryLazy" },
 
@@ -283,9 +294,7 @@ return {
         "mtime",
       },
     },
-    dependencies = { "nvim-tree/nvim-web-devicons" },
+    dependencies = { "echasnovski/mini.icons" },
     lazy = false,
   },
-
-  disabled_plugins(),
 }

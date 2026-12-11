@@ -1,6 +1,17 @@
 return {
   "mason-org/mason.nvim",
+  cmd = { "Mason", "MasonInstall", "MasonUpdate", "MasonInstallAll" },
+  config = function(_, opts)
+    dofile(vim.g.base46_cache .. "mason")
+    require("mason").setup(opts)
+  end,
   opts = {
+    -- `options.lua` already puts mason/bin on PATH
+    PATH = "skip",
+    max_concurrent_installers = 10,
+    -- NOTE: nothing reads this. mason.nvim has no `ensure_installed`, and
+    -- NvChad UI's `:MasonInstallAll` installs enabled LSPs, conform
+    -- formatters, and chadrc `M.mason.pkgs` instead.
     ensure_installed = {
       -- LSP servers
       "basedpyright",

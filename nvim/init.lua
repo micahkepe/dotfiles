@@ -29,27 +29,20 @@ end
 
 vim.opt.rtp:prepend(lazypath)
 
-local lazy_config = require "configs.lazy"
+local lazy_config = require "configs.lazy_opts"
 
 -- load plugins
----@diagnostic disable-next-line: different-requires
-require("lazy").setup({
-  {
-    "NvChad/NvChad",
-    lazy = false,
-    branch = "v2.5",
-    import = "nvchad.plugins",
-  },
-
-  { import = "plugins" },
-}, lazy_config)
+require("lazy").setup({ { import = "plugins" } }, lazy_config)
 
 -- load theme
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
+-- Vim syntax and treesitter groups; NvChad's treesitter spec used to load
+-- these
+dofile(vim.g.base46_cache .. "syntax")
+dofile(vim.g.base46_cache .. "treesitter")
 
-require "nvchad.autocmds"
-require "autocmds" -- additional autocommands
+require "autocmds"
 
 require "options"
 

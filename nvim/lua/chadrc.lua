@@ -37,6 +37,13 @@ M.base46 = {
     -- Diffview paints the rows padding one side of a diff with this, and only
     -- links it to Comment as a default, so defining it here wins.
     ["DiffviewDiffDeleteDim"] = { fg = "NONE", bg = { "red", "black", 93 } },
+
+    -- gitsigns word diff (preview_hunk, toggle_word_diff) links these to
+    -- TermCursor, which is `reverse` and paints each token in its syntax
+    -- colour. Use stronger versions of the line diff backgrounds instead.
+    ["GitSignsAddInline"] = { fg = "NONE", bg = { "green", "black", 65 } },
+    ["GitSignsDeleteInline"] = { fg = "NONE", bg = { "red", "black", 65 } },
+    ["GitSignsChangeInline"] = { fg = "NONE", bg = { "blue", "black", 65 } },
   },
 }
 
@@ -99,7 +106,6 @@ M.nvdash = {
 
     {
       txt = function()
-        ---@diagnostic disable-next-line: different-requires
         local stats = require("lazy").stats()
         local ms = math.floor(stats.startuptime) .. " ms"
         return "  Loaded "

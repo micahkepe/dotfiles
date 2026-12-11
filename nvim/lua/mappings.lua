@@ -1,15 +1,56 @@
-require "nvchad.mappings"
-
 local map = vim.keymap.set
-local del = vim.keymap.del
 
--- remove nvim-tree mappings from NvChad defaults
-del("n", "<C-n>")
-del("n", "<leader>e")
-del("n", "<leader>h")
+-- Default CTRL-L clears multicursors, but <C-l> is tmux navigation here
+local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+map("n", "<Esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear search highlight and multicursors" })
+map("n", "<C-c>", "<cmd>%y+<CR>", { desc = "general copy whole file" })
+map("n", "<leader>rn", "<cmd>set rnu!<CR>", { desc = "toggle relative number" })
+map("n", "<leader>th", function()
+  require("nvchad.themes").open()
+end, { desc = "nvchad themes" })
 
--- override NvChad mappings for window navigation so I can use them for
--- vim-tmux-navigator
+map({ "n", "x" }, "<leader>fm", function()
+  require("conform").format { lsp_format = "fallback" }
+end, { desc = "general format file" })
+
+map(
+  "n",
+  "<leader>ds",
+  vim.diagnostic.setloclist,
+  { desc = "LSP diagnostic loclist" }
+)
+
+map("n", "<leader>/", "gcc", { desc = "toggle comment", remap = true })
+map("x", "<leader>/", "gc", { desc = "toggle comment", remap = true })
+
+-- tabufline
+map("n", "<leader>b", "<cmd>enew<CR>", { desc = "buffer new" })
+map("n", "<Tab>", function()
+  require("nvchad.tabufline").next()
+end, { desc = "buffer goto next" })
+map("n", "<S-Tab>", function()
+  require("nvchad.tabufline").prev()
+end, { desc = "buffer goto prev" })
+map("n", "<leader>x", function()
+  require("nvchad.tabufline").close_buffer()
+end, { desc = "buffer close" })
+
+-- terminals
+map("t", "<C-x>", "<C-\\><C-N>", { desc = "terminal escape terminal mode" })
+map({ "n", "t" }, "<A-v>", function()
+  require("nvchad.term").toggle { pos = "vsp", id = "vtoggleTerm" }
+end, { desc = "terminal toggleable vertical term" })
+map({ "n", "t" }, "<A-h>", function()
+  require("nvchad.term").toggle { pos = "sp", id = "htoggleTerm" }
+end, { desc = "terminal toggleable horizontal term" })
+map({ "n", "t" }, "<A-i>", function()
+  require("nvchad.term").toggle { pos = "float", id = "floatTerm" }
+end, { desc = "terminal toggle floating term" })
+
+-- window navigation via vim-tmux-navigator
 map("n", "<C-h>", "<cmd>TmuxNavigateLeft<cr>", { desc = "Navigate left" })
 map("n", "<C-j>", "<cmd>TmuxNavigateDown<cr>", { desc = "Navigate down" })
 map("n", "<C-k>", "<cmd>TmuxNavigateUp<cr>", { desc = "Navigate up" })
@@ -63,9 +104,6 @@ end, { desc = "Toggle undo tree" })
 -- otherwise default to move by display lines
 map("n", "j", "(v:count ? 'j' : 'gj')", { expr = true })
 map("n", "k", "(v:count ? 'k' : 'gk')", { expr = true })
-
--- Toggle auto-saving
-map("n", "<leader>as", ":ASToggle<CR>", { desc = "Toggle auto-saving" })
 
 -- VimTeX mappings
 map(
@@ -130,10 +168,21 @@ map("n", "grr", function()
   snacks.picker.lsp_references()
 end, { nowait = true, desc = "Goto References" })
 
--- fzf-lua options.
-map("n", "<leader>fz", "<cmd>FzfLua<cr>", { desc = "Open FzfLua menu" })
-
 -- LSP
+-- Vim's own `gd` (local declaration) where no server can answer
+map("n", "gd", function()
+  if
+    next(vim.lsp.get_clients { bufnr = 0, method = "textDocument/definition" })
+  then
+    vim.lsp.buf.definition()
+  else
+    vim.cmd "normal! gd"
+  end
+end, { desc = "LSP Go to definition" })
+map("n", "<leader>ra", function()
+  require "nvchad.lsp.renamer"()
+end, { desc = "LSP Rename" })
+
 map("n", "<leader>ca", function()
   vim.lsp.buf.code_action()
 end, { desc = "Show Code Actions" })
@@ -147,6 +196,15 @@ map("n", "<leader>cl", function()
     vim.notify("CodeLens OFF ✘", vim.log.levels.INFO)
   end
 end, { desc = "Toggle CodeLens for the current buffer" })
+
+map("n", "<leader>ih", function()
+  local on = not vim.lsp.inlay_hint.is_enabled { bufnr = 0 }
+  vim.lsp.inlay_hint.enable(on, { bufnr = 0 })
+  vim.notify(
+    "Inlay hints " .. (on and "ON ✔" or "OFF ✘"),
+    vim.log.levels.INFO
+  )
+end, { desc = "Toggle inlay hints for the current buffer" })
 
 -- `rustaceannvim`
 map(
@@ -211,10 +269,6 @@ end, {
 })
 
 -- QoL
-map("x", "<leader>p", [["_dP"]], {
-  desc = "retain yank register contents when pasting over visual selected content",
-})
-
 map(
   "n",
   "<leader>Y",

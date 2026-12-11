@@ -19,6 +19,8 @@ return {
       },
       math = { enabled = false },
     },
+    -- plain indent guides; scope (colored guide for the current block) off
+    indent = { enabled = true, scope = { enabled = false } },
     input = { enabled = true },
     notifier = { enabled = true },
     lazygit = { enabled = true },

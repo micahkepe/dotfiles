@@ -1,6 +1,6 @@
-local on_attach = require("nvchad.configs.lspconfig").on_attach
-local on_init = require("nvchad.configs.lspconfig").on_init
-local capabilities = require("nvchad.configs.lspconfig").capabilities
+-- base46 LSP highlights and NvChad's diagnostic signs/virtual text style
+dofile(vim.g.base46_cache .. "lsp")
+require("nvchad.lsp").diagnostic_config()
 
 -- LSP Servers with no additional configuration needed
 -- NOTE: servers configured explicitly below  are NOT listed here to avoid
@@ -24,13 +24,6 @@ local servers = {
   "zls",
 }
 
-for _, lsp in ipairs(servers) do
-  vim.lsp.config(lsp, {
-    on_attach = on_attach,
-    on_init = on_init,
-    capabilities = capabilities,
-  })
-end
 vim.lsp.enable(servers)
 
 vim.lsp.config("ocamllsp", {
@@ -56,18 +49,12 @@ vim.lsp.enable "ocamllsp"
 -- wgsl_analyzer
 -- https://github.com/wgsl-analyzer/wgsl-analyzer/blob/main/docs/book/src/other_editors.md#vimneovim
 vim.lsp.config("wgsl_analyzer", {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
   filetypes = { "wgsl", "wesl" },
 })
 vim.lsp.enable "wgsl_analyzer"
 
 -- CSS LSP — silence Tailwind v4 at-rule warnings
 vim.lsp.config("cssls", {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
   settings = {
     css = { lint = { unknownAtRules = "ignore" } },
     scss = { lint = { unknownAtRules = "ignore" } },
@@ -77,9 +64,6 @@ vim.lsp.enable "cssls"
 
 -- Golang LSP
 vim.lsp.config("gopls", {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
   settings = {
     gopls = {
       analyses = {
@@ -94,9 +78,6 @@ vim.lsp.enable "gopls"
 
 -- C LSP
 vim.lsp.config("clangd", {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
   cmd = { "clangd" }, -- Ensure clangd is being used
   filetypes = { "c", "cpp", "objc", "objcpp" },
 })
@@ -104,9 +85,6 @@ vim.lsp.enable "clangd"
 
 -- Tailwind CSS LSP
 vim.lsp.config("tailwindcss", {
-  on_attach = on_attach,
-  on_init = on_init,
-  capabilities = capabilities,
   filetypes = {
     "css",
     "html",
@@ -142,6 +120,22 @@ vim.lsp.config("tailwindcss", {
   },
 })
 vim.lsp.enable "tailwindcss"
+
+-- TypeScript
+local ts_lang = {
+  suggest = { completeFunctionCalls = false, autoImports = false },
+  preferences = { includePackageJsonAutoImports = "off" },
+}
+vim.lsp.config("vtsls", {
+  settings = {
+    vtsls = { autoUseWorkspaceTsdk = true },
+    typescript = vim.tbl_extend("force", ts_lang, {
+      tsserver = { maxTsServerMemory = 12288 }, -- MB
+    }),
+    javascript = ts_lang,
+  },
+})
+vim.lsp.enable "vtsls"
 
 -- Harper LSP
 vim.lsp.config("harper_ls", {

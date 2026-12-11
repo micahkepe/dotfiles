@@ -1,26 +1,34 @@
 return {
-  { import = "nvchad.blink.lazyspec" },
-
   {
     "L3MON4D3/LuaSnip",
     dependencies = "rafamadriz/friendly-snippets",
-    opts = { history = true, updateevents = "TextChanged,TextChangedI" },
+    -- No `history`: it keeps finished snippets linked, so a later <Tab>
+    -- jumps back into them. `region_check_events` leaves the current snippet
+    -- once the cursor moves outside it; built-in replacement for the
+    -- InsertLeave unlink autocmd from LuaSnip #258.
+    opts = {
+      updateevents = "TextChanged,TextChangedI",
+      region_check_events = "CursorMoved",
+    },
     config = function(_, opts)
       require("luasnip").config.set_config(opts)
-      require "nvchad.configs.luasnip"
+      -- friendly-snippets
+      require("luasnip.loaders.from_vscode").lazy_load()
+      -- lua/snippets/<filetype>.lua
       require("luasnip.loaders.from_lua").lazy_load {
-        paths = "~/.config/nvim/lua/snippets/",
+        paths = vim.fn.stdpath "config" .. "/lua/snippets",
       }
     end,
   },
 
   {
     "saghen/blink.cmp",
-    -- Modify parent NvChad specs
-    -- See: https://lazy.folke.io/spec#spec-setup
-    --
-    -- blink.cmp options: https://cmp.saghen.dev/configuration/general.html
-    opts = function(_, opts)
+    version = "1.*",
+    event = { "InsertEnter", "CmdLineEnter" },
+    dependencies = { "L3MON4D3/LuaSnip", "windwp/nvim-autopairs" },
+    opts_extend = { "sources.default" },
+    opts = function()
+      local opts = require "nvchad.blink.config"
       local mods = {
         cmdline = {
           enabled = true,
@@ -72,7 +80,6 @@ return {
       }
       opts = vim.tbl_deep_extend("force", opts, mods)
 
-      -- override NvChad simple `true` setting for cmdline opt
       opts.cmdline.sources = function()
         if vim.fn.getcmdtype() == ":" then
           return { "cmdline" }

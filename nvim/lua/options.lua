@@ -1,7 +1,42 @@
-require "nvchad.options"
-
 local o = vim.o
 local opt = vim.opt
+local g = vim.g
+
+o.laststatus = 3
+o.showmode = false
+o.splitkeep = "screen"
+o.cursorline = true
+
+o.expandtab = true
+o.shiftwidth = 2
+o.smartindent = true
+o.tabstop = 2
+o.softtabstop = 2
+
+opt.fillchars = { eob = " " }
+
+o.number = true
+o.numberwidth = 2
+o.ruler = false
+
+opt.shortmess:append "sI" -- no intro screen
+
+o.splitbelow = true
+o.splitright = true
+o.timeoutlen = 400
+
+o.updatetime = 250
+
+-- h/l and arrow keys wrap to the previous/next line
+opt.whichwrap:append "<>[]hl"
+
+g.loaded_node_provider = 0
+g.loaded_python3_provider = 0
+g.loaded_perl_provider = 0
+g.loaded_ruby_provider = 0
+
+-- Put mason-installed binaries on PATH without loading mason.nvim
+vim.env.PATH = vim.fn.stdpath "data" .. "/mason/bin:" .. vim.env.PATH
 
 -- :h fuzzy-matching
 vim.cmd "set completeopt+=fuzzy"

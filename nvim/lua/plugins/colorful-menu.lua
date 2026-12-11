@@ -18,7 +18,7 @@ return {
           enabled = { "typescript", "typescriptreact", "typescript.tsx" },
           -- Or "vtsls", their information is different, so we
           -- need to know in advance.
-          ls = "typescript-language-server",
+          ls = "vtsls",
           extra_info_hl = "@comment",
         },
         ["rust-analyzer"] = {
