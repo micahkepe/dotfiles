@@ -9,6 +9,7 @@ local servers = {
   "basedpyright",
   "bashls",
   "biome",
+  "dts_lsp",
   "fish_lsp",
   "jdtls",
   "just",
