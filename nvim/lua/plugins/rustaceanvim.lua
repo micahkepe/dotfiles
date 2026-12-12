@@ -15,6 +15,9 @@ return {
             check = {
               command = "clippy",
             },
+            files = {
+              exclude = { ".direnv" },
+            },
           },
         },
       },
