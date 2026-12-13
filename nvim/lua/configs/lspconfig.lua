@@ -97,13 +97,6 @@ vim.lsp.config("tailwindcss", {
     "typescriptreact",
     "vue",
   },
-  init_options = {
-    userLanguages = {
-      eelixir = "html-eex",
-      eruby = "erb",
-      rust = "html",
-    },
-  },
   settings = {
     tailwindCSS = {
       classAttributes = { "class", "className", "classList", "ngClass" },
@@ -115,6 +108,11 @@ vim.lsp.config("tailwindcss", {
         invalidTailwindDirective = "error",
         invalidVariant = "error",
         recommendedVariantOrder = "warning",
+      },
+      includeLanguages = {
+        eelixir = "html-eex",
+        eruby = "erb",
+        rust = "html",
       },
       validate = true,
     },
