@@ -2,6 +2,10 @@
 dofile(vim.g.base46_cache .. "lsp")
 require("nvchad.lsp").diagnostic_config()
 
+vim.lsp.config("*", {
+  capabilities = require("blink.cmp").get_lsp_capabilities(),
+})
+
 -- LSP Servers with no additional configuration needed
 -- NOTE: servers configured explicitly below  are NOT listed here to avoid
 -- double-config.
@@ -13,7 +17,7 @@ local servers = {
   "fish_lsp",
   "jdtls",
   "just",
-  "nil_ls",
+  "nixd",
   "protols",
   "ruff",
   "slang_server",
@@ -166,7 +170,6 @@ vim.lsp.config("harper_ls", {
     },
   },
 })
--- Disable Harper on startup, enable with explicit ":LspStart harper_ls"
 -- vim.lsp.enable "harper_ls"
 
 -- Lua

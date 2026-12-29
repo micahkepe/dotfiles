@@ -26,7 +26,6 @@ return {
     end,
   },
 
-  -- LSP and completion
   {
     "neovim/nvim-lspconfig",
     event = { "BufReadPre", "BufNewFile" },
