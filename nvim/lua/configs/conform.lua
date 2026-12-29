@@ -22,6 +22,7 @@ local options = {
     wesl = { lsp_format = "never" },
     wgsl = { lsp_format = "never" },
     yaml = { "prettier" },
+    zig = { "zigfmt" },
   },
 
   default_format_opts = {

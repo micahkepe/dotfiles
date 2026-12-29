@@ -22,7 +22,6 @@ local servers = {
   "typos_lsp",
   "verible",
   "yamlls",
-  "zls",
 }
 
 vim.lsp.enable(servers)
@@ -191,3 +190,16 @@ vim.lsp.config("lua_ls", {
   },
 })
 vim.lsp.enable "lua_ls"
+
+vim.lsp.config("zls", {
+  cmd = { "zls" },
+  filetypes = { "zig", "zir" },
+  root_markers = { "zls.json", "build.zig", ".git" },
+  settings = {
+    zls = {
+      enable_build_on_save = true,
+      enable_snippets = true,
+    },
+  },
+})
+vim.lsp.enable "zls"
