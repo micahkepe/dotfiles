@@ -334,3 +334,52 @@ map("n", "<leader>md", function()
   vim.bo.swapfile = false
   vim.bo.filetype = "markdown"
 end, { desc = "Create a throwaway Markdown buffer for editing" })
+
+-- See: <https://github.com/git/git/tree/master/contrib/git-jump>
+---@param args string[]
+local function git_jump(args)
+  local cmd = vim.list_extend({ "git", "jump", "--stdout" }, args)
+  local lines = vim.fn.systemlist(cmd)
+  if vim.v.shell_error ~= 0 or #lines == 0 then
+    vim.notify("git jump: nothing found", vim.log.levels.INFO)
+    return
+  end
+  vim.fn.setqflist({}, " ", { title = table.concat(cmd, " "), lines = lines })
+  vim.cmd "copen | cfirst"
+end
+
+map("n", "<leader>j", function()
+  local modes = {
+    { args = { "diff" }, desc = "unstaged changes" },
+    { args = { "diff", "--cached" }, desc = "staged changes" },
+    { args = { "merge" }, desc = "merge conflict markers" },
+    { args = { "grep" }, desc = "search for a pattern" },
+    { args = { "ws" }, desc = "whitespace errors (diff --check)" },
+  }
+  vim.ui.select(modes, {
+    prompt = "git jump:",
+    -- use snacks' `format_item` callback for colors
+    ---@diagnostic disable-next-line: redundant-parameter
+    format_item = function(m, supports_chunks)
+      local name = string.format("%-14s", table.concat(m.args, " "))
+      if supports_chunks then
+        ---@diagnostic disable-next-line: return-type-mismatch
+        return { { name, "Function" }, { " " }, { m.desc, "Comment" } }
+      end
+      return name .. " " .. m.desc
+    end,
+  }, function(m)
+    if not m then
+      return
+    end
+    if m.args[1] == "grep" then
+      vim.ui.input({ prompt = "grep: ", default = "" }, function(pat)
+        if pat and pat ~= "" then
+          git_jump { "grep", pat }
+        end
+      end)
+    else
+      git_jump(m.args)
+    end
+  end)
+end, { desc = "git jump" })
