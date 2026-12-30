@@ -292,6 +292,7 @@ map("n", "<A-k>", ":m .-2<CR>==")
 map("v", "<A-j>", ":m '>+1<CR>gv=gv")
 map("v", "<A-k>", ":m '<-2<CR>gv=gv")
 
+-- Quickfix
 map("n", "<leader>co", function()
   local qf = vim.fn.getqflist { winid = 0 }
 
@@ -301,6 +302,18 @@ map("n", "<leader>co", function()
     vim.cmd "copen"
   end
 end, { desc = "Toggle quickfix window" })
+
+map("n", "<leader>cn", function()
+  if not pcall(vim.cmd.cnext) then
+    pcall(vim.cmd.cfirst)
+  end
+end, { desc = "Next quickfix item" })
+
+map("n", "<leader>cp", function()
+  if not pcall(vim.cmd.cprevious) then
+    pcall(vim.cmd.clast)
+  end
+end, { desc = "Previous quickfix item" })
 
 -- Browser searching alternative for `gx`
 map("v", "<leader>sb", function()
