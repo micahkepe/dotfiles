@@ -17,4 +17,7 @@ fi
 yt-dlp -f bestaudio \
   --extract-audio --audio-format mp3 \
   --audio-quality 0 --embed-thumbnail \
-  --no-keep-video "$1"
+  --embed-metadata \
+  --no-keep-video \
+  -o '%(title)s.%(ext)s' \
+  "$1"
